@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-brand-royal: #1877D2;
+  --color-brand-royal-dark: #115DA6;
+  --color-brand-navy: #0B2D4D;
+  --color-brand-navy-deep: #071F36;
+  --color-brand-sky: #1DA1E6;
+  --color-brand-gold: #E6A817;
+  --color-paper: #F7F7F4;
+  --color-stone-soft: #F0F1EE;
+  --color-tile-bg: #F2F4F6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: #10253A;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle architectural grain texture overlay for editorial sections */
+.editorial-surface {
+  background-color: #F7F7F4;
+}
+
+.about-surface {
+  background-color: #F0F1EE;
+}
+
+.portfolio-band {
+  background: linear-gradient(135deg, #09243D 0%, #0D3558 55%, #0A2945 100%);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Service image blend helper */
+.service-photo-tile {
+  background-color: #F2F4F6;
+}
